@@ -14,11 +14,35 @@ repositories {
 loom {
 	splitEnvironmentSourceSets()
 
+	// Makes AbstractContainerScreen.leftPos/topPos accessible (used by BlaublesButton).
+	accessWidenerPath = file("src/main/resources/blaubles.classtweaker")
+}
+
+// Development-only example addon in src/example. It sees both the common and the client code of the mod.
+sourceSets {
+	create("example") {
+		val main = sourceSets.main.get()
+		val client = sourceSets.getByName("client")
+		compileClasspath += main.compileClasspath + main.output + client.compileClasspath + client.output
+		runtimeClasspath += main.runtimeClasspath + main.output + client.runtimeClasspath + client.output
+	}
+}
+
+loom {
 	mods {
 		register("blaubles") {
 			sourceSet(sourceSets.main.get())
 			sourceSet(sourceSets.getByName("client"))
 		}
+		register("blaubles_example") {
+			sourceSet(sourceSets.getByName("example"))
+		}
+	}
+
+	// Load the example addon (test rings) when running the game from the IDE. It is never part of the built jar.
+	runs {
+		named("client") { source(sourceSets.getByName("example")) }
+		named("server") { source(sourceSets.getByName("example")) }
 	}
 }
 

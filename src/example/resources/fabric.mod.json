@@ -11,10 +11,10 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"me.chaos.blaubles_example.blaublesExample"
+			"me.chaos.blaubles_example.BlaublesExample"
 		],
 		"client": [
-			"me.chaos.blaubles_example.blaublesExampleClient"
+			"me.chaos.blaubles_example.BlaublesExampleClient"
 		]
 	},
 	"depends": {

@@ -15,10 +15,10 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"me.chaos.blaubles.blaublesMod"
+			"me.chaos.blaubles.BlaublesMod"
 		],
 		"client": [
-			"me.chaos.blaubles.client.blaublesClient"
+			"me.chaos.blaubles.client.BlaublesClient"
 		]
 	},
 	"mixins": [
