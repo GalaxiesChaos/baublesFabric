@@ -21,11 +21,11 @@ import net.minecraft.world.entity.player.Player;
 import org.lwjgl.sdl.SDLScancode;
 import me.chaos.blaubles.BlaublesEventHandlers;
 import me.chaos.blaubles.ModRegistry;
-import me.chaos.blaubles.api.BaubleType;
+import me.chaos.blaubles.api.BlaubleType;
 import me.chaos.blaubles.api.Blaubles;
 import me.chaos.blaubles.client.gui.BlaublesButton;
 import me.chaos.blaubles.client.gui.ExpandedInventoryScreen;
-import me.chaos.blaubles.client.rendering.BaubleRenderers;
+import me.chaos.blaubles.client.rendering.BlaubleRenderers;
 import me.chaos.blaubles.client.rendering.BlaublesRenderLayer;
 import me.chaos.blaubles.menu.ExpandedInventoryMenu;
 import me.chaos.blaubles.networking.ServerboundOpenBlaublesInvPacket;
@@ -77,7 +77,7 @@ public final class BlaublesClient implements ClientModInitializer {
 			}
 			if (KEY_DEBUG != null)
 				while (KEY_DEBUG.consumeClick())
-					BaubleRenderers.toggleRenderDebugMode();
+					BlaubleRenderers.toggleRenderDebugMode();
 		});
 
 		// Worn ticks on the client for the local player and all other tracked players.
@@ -97,15 +97,15 @@ public final class BlaublesClient implements ClientModInitializer {
 
 	private static void registerTooltips() {
 		ItemTooltipCallback.EVENT.register((stack, tooltipContext, tooltipFlag, lines) -> {
-			if (!Blaubles.API.isBaubleItem(stack))
+			if (!Blaubles.API.isBlaubleItem(stack))
 				return;
 			if (stack.is(Blaubles.Tags.ITEM_TRINKET)) {
-				lines.add(BaubleType.NAME_PREFIX.copy().append(Component.translatable("name.blaubles.any")));
+				lines.add(BlaubleType.NAME_PREFIX.copy().append(Component.translatable("name.blaubles.any")));
 				return;
 			}
 			boolean ringAdded = false;
-			for (BaubleType type : Blaubles.API.getBaubleTypes(stack)) {
-				if (type == BaubleType.RING_LEFT || type == BaubleType.RING_RIGHT) {
+			for (BlaubleType type : Blaubles.API.getBlaubleTypes(stack)) {
+				if (type == BlaubleType.RING_LEFT || type == BlaubleType.RING_RIGHT) {
 					if (ringAdded)
 						continue;
 					ringAdded = true;

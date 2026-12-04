@@ -18,20 +18,20 @@ public interface IBlaublesHolder {
 	int INVENTORY_SIZE = 7;
 
 	/**
-	 * Gets the current {@link ItemStack} in the given {@link IBlaublesHolder} slot {@link BaubleType}.
+	 * Gets the current {@link ItemStack} in the given {@link IBlaublesHolder} slot {@link BlaubleType}.
 	 * @return The {@link ItemStack} in the slot. Can be an empty {@link ItemStack}. Treat it as read-only; use
-	 * {@link #setBaubleInSlot(BaubleType, ItemStack)} to change the slot.
+	 * {@link #setBlaubleInSlot(BlaubleType, ItemStack)} to change the slot.
 	 */
-	ItemStack getBaubleInSlot(BaubleType type);
+	ItemStack getBlaubleInSlot(BlaubleType type);
 
 	/**
 	 * Puts the given {@link ItemStack} into the defined slot if it is valid for it.
 	 * @return {@code true} if the stack was valid for the slot and has been set.
 	 */
-	boolean setBaubleInSlot(BaubleType type, ItemStack stack);
+	boolean setBlaubleInSlot(BlaubleType type, ItemStack stack);
 
 	/**
-	 * Returns an array copy of all {@link ItemStack} entries in this {@link IBlaublesHolder}, following the ordinal order of {@link BaubleType}.
+	 * Returns an array copy of all {@link ItemStack} entries in this {@link IBlaublesHolder}, following the ordinal order of {@link BlaubleType}.
 	 */
 	ItemStack[] getAllSlots();
 }

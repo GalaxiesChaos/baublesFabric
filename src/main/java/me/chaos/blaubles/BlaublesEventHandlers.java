@@ -1,9 +1,9 @@
 package me.chaos.blaubles;
 
-import me.chaos.blaubles.api.BaubleType;
+import me.chaos.blaubles.api.BlaubleType;
 import me.chaos.blaubles.api.Blaubles;
 import me.chaos.blaubles.api.BlaublesEvents;
-import me.chaos.blaubles.api.IBauble;
+import me.chaos.blaubles.api.IBlauble;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.level.ServerPlayer;
@@ -29,8 +29,8 @@ public final class BlaublesEventHandlers {
 		// When tags/datapacks (re)load, move items that are no longer valid for their slot back into the inventory.
 		ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) -> {
 			BlaublesHolderAttachment holder = new BlaublesHolderAttachment(player);
-			for (BaubleType type : BaubleType.values()) {
-				ItemStack stack = holder.getBaubleInSlot(type);
+			for (BlaubleType type : BlaubleType.values()) {
+				ItemStack stack = holder.getBlaubleInSlot(type);
 				if (!stack.isEmpty() && !type.isItemValid(stack)) {
 					ItemStack copy = stack.copy();
 					holder.setItem(type.ordinal(), ItemStack.EMPTY);
@@ -40,15 +40,15 @@ public final class BlaublesEventHandlers {
 		});
 	}
 
-	/** Fires the worn tick event and {@link IBauble#onWornTick} for all equipped blaubles of this player. Runs on both sides. */
+	/** Fires the worn tick event and {@link IBlauble#onWornTick} for all equipped blaubles of this player. Runs on both sides. */
 	public static void tickPlayer(Player player) {
 		BlaublesHolderAttachment holder = new BlaublesHolderAttachment(player);
-		for (BaubleType type : BaubleType.values()) {
-			ItemStack stack = holder.getBaubleInSlot(type);
+		for (BlaubleType type : BlaubleType.values()) {
+			ItemStack stack = holder.getBlaubleInSlot(type);
 			if (stack.isEmpty())
 				continue;
 			BlaublesEvents.WORN_TICK.invoker().onWornTick(type, stack, player);
-			IBauble impl = Blaubles.API.getBaubleImplementation(stack);
+			IBlauble impl = Blaubles.API.getBlaubleImplementation(stack);
 			if (impl != null)
 				impl.onWornTick(type, stack, player);
 		}

@@ -5,12 +5,12 @@ import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
-import me.chaos.blaubles.api.BaubleType;
+import me.chaos.blaubles.api.BlaubleType;
 import me.chaos.blaubles.api.IBlaublesHolder;
 
 /**
  * A lightweight view onto the {@link ModRegistry#ATTACHMENT_BLAUBLES} attachment of an {@link Avatar}. It is both the
- * public {@link IBlaublesHolder} API object and the {@link Container} that backs the bauble slots of the expanded
+ * public {@link IBlaublesHolder} API object and the {@link Container} that backs the blauble slots of the expanded
  * inventory menu. All state lives in the attachment, so any number of views of the same avatar are consistent.
  */
 public class BlaublesHolderAttachment implements IBlaublesHolder, Container {
@@ -44,12 +44,12 @@ public class BlaublesHolderAttachment implements IBlaublesHolder, Container {
 	// IBlaublesHolder
 
 	@Override
-	public ItemStack getBaubleInSlot(BaubleType type) {
+	public ItemStack getBlaubleInSlot(BlaubleType type) {
 		return data().get(type.ordinal());
 	}
 
 	@Override
-	public boolean setBaubleInSlot(BaubleType type, ItemStack stack) {
+	public boolean setBlaubleInSlot(BlaubleType type, ItemStack stack) {
 		if (!type.isItemValid(stack))
 			return false;
 		setItem(type.ordinal(), stack);

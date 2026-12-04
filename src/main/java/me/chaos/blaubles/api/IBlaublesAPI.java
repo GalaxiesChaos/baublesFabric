@@ -15,24 +15,24 @@ import java.util.List;
 public interface IBlaublesAPI {
 
 	/**
-	 * Whether the {@link ItemStack} has an {@link IBauble} implementation via the interface or {@link Blaubles#LOOKUP_BAUBLE}.
+	 * Whether the {@link ItemStack} has an {@link IBlauble} implementation via the interface or {@link Blaubles#LOOKUP_BLAUBLE}.
 	 */
-	boolean hasBaubleImplementation(ItemStack stack);
+	boolean hasBlaubleImplementation(ItemStack stack);
 
 	/**
-	 * Gets the {@link IBauble} implementation present on this {@link ItemStack}, or null when neither the item nor the lookup provide one.
+	 * Gets the {@link IBlauble} implementation present on this {@link ItemStack}, or null when neither the item nor the lookup provide one.
 	 */
-	@Nullable IBauble getBaubleImplementation(ItemStack stack);
+	@Nullable IBlauble getBlaubleImplementation(ItemStack stack);
 
 	/**
-	 * Whether this {@link ItemStack} can be put into any bauble slot, regardless of implementation.
+	 * Whether this {@link ItemStack} can be put into any blauble slot, regardless of implementation.
 	 */
-	boolean isBaubleItem(ItemStack stack);
+	boolean isBlaubleItem(ItemStack stack);
 
 	/**
-	 * Collects a list of valid {@link BaubleType} values for this {@link ItemStack}, can be empty when no slots are valid.
+	 * Collects a list of valid {@link BlaubleType} values for this {@link ItemStack}, can be empty when no slots are valid.
 	 */
-	List<BaubleType> getBaubleTypes(ItemStack stack);
+	List<BlaubleType> getBlaubleTypes(ItemStack stack);
 
 	/**
 	 * Returns the {@link IBlaublesHolder} for the given {@link Avatar}.

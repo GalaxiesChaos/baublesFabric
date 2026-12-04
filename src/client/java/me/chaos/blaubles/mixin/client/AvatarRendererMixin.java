@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.world.entity.Avatar;
 
-import me.chaos.blaubles.client.rendering.BaubleRenderers;
+import me.chaos.blaubles.client.rendering.BlaubleRenderers;
 
 /**
  * Replaces NeoForge's {@code RegisterRenderStateModifiersEvent}: copies the blaubles of the avatar into the render state.
@@ -20,6 +20,6 @@ public abstract class AvatarRendererMixin<AvatarlikeEntity extends Avatar & Clie
 
 	@Inject(method = "extractRenderState(Lnet/minecraft/world/entity/Avatar;Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V", at = @At("RETURN"))
 	private void blaubles$extractBlaubles(AvatarlikeEntity entity, AvatarRenderState state, float partialTicks, CallbackInfo ci) {
-		BaubleRenderers.extractRenderState(entity, state);
+		BlaubleRenderers.extractRenderState(entity, state);
 	}
 }

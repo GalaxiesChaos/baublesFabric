@@ -12,9 +12,9 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.PlayerModelType;
 
 import java.util.List;
-import me.chaos.blaubles.api.BaubleRenderContext;
+import me.chaos.blaubles.api.BlaubleRenderContext;
 import me.chaos.blaubles.api.client.BlaublesClientAPI;
-import me.chaos.blaubles.api.client.IBaubleRenderer;
+import me.chaos.blaubles.api.client.IBlaubleRenderer;
 
 public class BlaublesRenderLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 
@@ -32,12 +32,12 @@ public class BlaublesRenderLayer extends RenderLayer<AvatarRenderState, PlayerMo
 	}
 
 	@SuppressWarnings("unchecked")
-	private <CTX extends BaubleRenderContext> void render(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, AvatarRenderState state) {
+	private <CTX extends BlaubleRenderContext> void render(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, AvatarRenderState state) {
 		List<BlaublesClientAPI.RenderEntry> entries = state.getData(BlaublesClientAPI.CONTEXT_BLAUBLES);
 		if(entries == null)
 			return;
 		entries.forEach((entry) -> {
-			IBaubleRenderer<CTX> renderer = (IBaubleRenderer<CTX>)BlaublesClientAPI.getRenderer(entry.itemId());
+			IBlaubleRenderer<CTX> renderer = (IBlaubleRenderer<CTX>)BlaublesClientAPI.getRenderer(entry.itemId());
 			if(renderer == null)
 				return;
 			CTX context = (CTX)entry.context();
@@ -47,7 +47,7 @@ public class BlaublesRenderLayer extends RenderLayer<AvatarRenderState, PlayerMo
 			ModelPart head = getParentModel().head;
 			translateAndRotate(poseStack, head);
 			if(isDebugRendering())
-				IBaubleRenderer.Helper.renderPoseOriginMarker(submitNodeCollector, poseStack);
+				IBlaubleRenderer.Helper.renderPoseOriginMarker(submitNodeCollector, poseStack);
 			renderer.renderHead(poseStack, submitNodeCollector, state, context);
 			poseStack.popPose();
 
@@ -57,7 +57,7 @@ public class BlaublesRenderLayer extends RenderLayer<AvatarRenderState, PlayerMo
 			translateAndRotate(poseStack, body);
 			poseStack.translate(0, BODY_OFFSET, 0);
 			if(isDebugRendering())
-				IBaubleRenderer.Helper.renderPoseOriginMarker(submitNodeCollector, poseStack);
+				IBlaubleRenderer.Helper.renderPoseOriginMarker(submitNodeCollector, poseStack);
 			renderer.renderBody(poseStack, submitNodeCollector, state, context);
 			poseStack.popPose();
 
@@ -66,16 +66,16 @@ public class BlaublesRenderLayer extends RenderLayer<AvatarRenderState, PlayerMo
 			dispatchArm(poseStack, submitNodeCollector, renderer, state, context, HumanoidArm.RIGHT);
 
 			// Legs
-			dispatchLeg(poseStack, submitNodeCollector, renderer, state, context, IBaubleRenderer.HumanoidLeg.LEFT);
-			dispatchLeg(poseStack, submitNodeCollector, renderer, state, context, IBaubleRenderer.HumanoidLeg.RIGHT);
+			dispatchLeg(poseStack, submitNodeCollector, renderer, state, context, IBlaubleRenderer.HumanoidLeg.LEFT);
+			dispatchLeg(poseStack, submitNodeCollector, renderer, state, context, IBlaubleRenderer.HumanoidLeg.RIGHT);
 		});
 	}
 
-    private static final float ARM_Y_OFFSET = IBaubleRenderer.Helper.pixelToUnit(10);
-    private static final float THIN_ARM_X_OFFSET = IBaubleRenderer.Helper.pixelToUnit(0.5F);
-    private static final float THICK_ARM_X_OFFSET = IBaubleRenderer.Helper.pixelToUnit(1F);
+    private static final float ARM_Y_OFFSET = IBlaubleRenderer.Helper.pixelToUnit(10);
+    private static final float THIN_ARM_X_OFFSET = IBlaubleRenderer.Helper.pixelToUnit(0.5F);
+    private static final float THICK_ARM_X_OFFSET = IBlaubleRenderer.Helper.pixelToUnit(1F);
 
-    private <CTX extends BaubleRenderContext> void dispatchArm(PoseStack pose, SubmitNodeCollector collector, IBaubleRenderer<CTX> renderer, AvatarRenderState avatarState, CTX context, HumanoidArm arm) {
+    private <CTX extends BlaubleRenderContext> void dispatchArm(PoseStack pose, SubmitNodeCollector collector, IBlaubleRenderer<CTX> renderer, AvatarRenderState avatarState, CTX context, HumanoidArm arm) {
         ModelPart part = arm == HumanoidArm.RIGHT ? getParentModel().rightArm : getParentModel().leftArm;
         pose.pushPose();
         translateAndRotate(pose, part);
@@ -83,20 +83,20 @@ public class BlaublesRenderLayer extends RenderLayer<AvatarRenderState, PlayerMo
         float xOffset = isThin ? (arm == HumanoidArm.RIGHT ? -THIN_ARM_X_OFFSET : THIN_ARM_X_OFFSET) : (arm == HumanoidArm.RIGHT ? -THICK_ARM_X_OFFSET : THICK_ARM_X_OFFSET);
         pose.translate(xOffset, ARM_Y_OFFSET, 0);
         if(isDebugRendering())
-            IBaubleRenderer.Helper.renderPoseOriginMarker(collector, pose);
+            IBlaubleRenderer.Helper.renderPoseOriginMarker(collector, pose);
         renderer.renderArm(pose, collector, avatarState, context, arm, isThin);
         pose.popPose();
     }
 
-    private static final float LEG_Y_OFFSET = IBaubleRenderer.Helper.pixelToUnit(12);
+    private static final float LEG_Y_OFFSET = IBlaubleRenderer.Helper.pixelToUnit(12);
 
-    private <CTX extends BaubleRenderContext> void dispatchLeg(PoseStack pose, SubmitNodeCollector collector, IBaubleRenderer<CTX> renderer, AvatarRenderState avatarState, CTX context, IBaubleRenderer.HumanoidLeg leg) {
-        ModelPart part = leg == IBaubleRenderer.HumanoidLeg.RIGHT ? getParentModel().rightLeg : getParentModel().leftLeg;
+    private <CTX extends BlaubleRenderContext> void dispatchLeg(PoseStack pose, SubmitNodeCollector collector, IBlaubleRenderer<CTX> renderer, AvatarRenderState avatarState, CTX context, IBlaubleRenderer.HumanoidLeg leg) {
+        ModelPart part = leg == IBlaubleRenderer.HumanoidLeg.RIGHT ? getParentModel().rightLeg : getParentModel().leftLeg;
         pose.pushPose();
         translateAndRotate(pose, part);
         pose.translate(0, LEG_Y_OFFSET, 0);
         if(isDebugRendering())
-            IBaubleRenderer.Helper.renderPoseOriginMarker(collector, pose);
+            IBlaubleRenderer.Helper.renderPoseOriginMarker(collector, pose);
         renderer.renderLeg(pose, collector, avatarState, context, leg);
         pose.popPose();
     }
@@ -112,6 +112,6 @@ public class BlaublesRenderLayer extends RenderLayer<AvatarRenderState, PlayerMo
     }
 
     private boolean isDebugRendering() {
-        return BaubleRenderers.renderDebugMode;
+        return BlaubleRenderers.renderDebugMode;
     }
 }

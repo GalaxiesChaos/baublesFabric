@@ -34,6 +34,6 @@ public final class ModRegistry {
 	/** Forces class loading and performs all registry registrations. */
 	public static void init() {
 		Registry.register(BuiltInRegistries.MENU, Blaubles.id("blaubles_inventory"), MENU_EXPANDED_INVENTORY);
-		Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Blaubles.id("bauble"), Blaubles.COMPONENT_BAUBLE);
+		Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Blaubles.id("blauble"), Blaubles.COMPONENT_BLAUBLE);
 	}
 }

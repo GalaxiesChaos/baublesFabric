@@ -7,21 +7,21 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.item.ItemStack;
-import me.chaos.blaubles.api.BaubleRenderContext;
-import me.chaos.blaubles.api.BaubleType;
+import me.chaos.blaubles.api.BlaubleRenderContext;
+import me.chaos.blaubles.api.BlaubleType;
 import me.chaos.blaubles.api.Blaubles;
 import me.chaos.blaubles.api.client.BlaublesClientAPI;
-import me.chaos.blaubles.api.client.IBaubleRenderer;
+import me.chaos.blaubles.api.client.IBlaubleRenderer;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Client helper: debug state of the bauble renderers and render state extraction.
+ * Client helper: debug state of the blauble renderers and render state extraction.
  */
-public final class BaubleRenderers {
+public final class BlaubleRenderers {
 
-	private BaubleRenderers() { }
+	private BlaubleRenderers() { }
 
 	public static boolean renderDebugMode = false;
 
@@ -32,21 +32,21 @@ public final class BaubleRenderers {
 	}
 
 	/**
-	 * Called at the end of {@code AvatarRenderer#extractRenderState}: lets every registered {@link IBaubleRenderer}
-	 * prepare its {@link BaubleRenderContext} for the avatar and stores the result on the render state.
+	 * Called at the end of {@code AvatarRenderer#extractRenderState}: lets every registered {@link IBlaubleRenderer}
+	 * prepare its {@link BlaubleRenderContext} for the avatar and stores the result on the render state.
 	 */
 	public static void extractRenderState(Avatar avatar, AvatarRenderState state) {
 		List<BlaublesClientAPI.RenderEntry> entries = new ArrayList<>();
 		ItemStack[] slots = Blaubles.API.getBlaublesInventory(avatar).getAllSlots();
-		for (BaubleType slot : BaubleType.values()) {
-			ItemStack baubleItem = slots[slot.ordinal()];
-			if (baubleItem.isEmpty() || !Blaubles.API.isBaubleItem(baubleItem))
+		for (BlaubleType slot : BlaubleType.values()) {
+			ItemStack blaubleItem = slots[slot.ordinal()];
+			if (blaubleItem.isEmpty() || !Blaubles.API.isBlaubleItem(blaubleItem))
 				continue;
-			Identifier itemId = BuiltInRegistries.ITEM.getKey(baubleItem.getItem());
-			IBaubleRenderer<? extends BaubleRenderContext> renderer = BlaublesClientAPI.getRenderer(itemId);
+			Identifier itemId = BuiltInRegistries.ITEM.getKey(blaubleItem.getItem());
+			IBlaubleRenderer<? extends BlaubleRenderContext> renderer = BlaublesClientAPI.getRenderer(itemId);
 			if (renderer == null)
 				continue;
-			entries.add(new BlaublesClientAPI.RenderEntry(itemId, renderer.prepareRenderState(baubleItem, slot, avatar, avatar.level())));
+			entries.add(new BlaublesClientAPI.RenderEntry(itemId, renderer.prepareRenderState(blaubleItem, slot, avatar, avatar.level())));
 		}
 		state.setData(BlaublesClientAPI.CONTEXT_BLAUBLES, entries);
 	}

@@ -23,8 +23,8 @@ public class BlaublesButton extends AbstractButton {
     private final int offsetY;
 
     /** {@code pX}/{@code pY} are relative to the top left corner of the inventory panel, not the window. */
-    public BlaublesButton(AbstractContainerScreen<?> parent, int pX, int pY, boolean isBauble) {
-        super(parent.leftPos + pX, parent.topPos + pY, 10, 10, isBauble ? TEXT_NORMAL : TEXT_BLAUBLES);
+    public BlaublesButton(AbstractContainerScreen<?> parent, int pX, int pY, boolean isBlauble) {
+        super(parent.leftPos + pX, parent.topPos + pY, 10, 10, isBlauble ? TEXT_NORMAL : TEXT_BLAUBLES);
         this.parent = parent;
         this.offsetX = pX;
         this.offsetY = pY;

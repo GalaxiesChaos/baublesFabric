@@ -17,11 +17,11 @@ public final class BlaublesEvents {
 	private BlaublesEvents() { }
 
 	/**
-	 * Fired whenever it is checked whether an {@link ItemStack} may be put into a bauble slot. Return {@code false}
+	 * Fired whenever it is checked whether an {@link ItemStack} may be put into a blauble slot. Return {@code false}
 	 * to deny. This is a pure permission check and may be called more than once per attempt (for example while
 	 * hovering or shift-clicking), so listeners must be free of side effects.
 	 * <p>
-	 * Only fires on the server and runs in addition to {@link IBauble#canEquip(BaubleType, ItemStack, Player)}.
+	 * Only fires on the server and runs in addition to {@link IBlauble#canEquip(BlaubleType, ItemStack, Player)}.
 	 */
 	public static final Event<Equip> EQUIP = EventFactory.createArrayBacked(Equip.class, callbacks -> (type, stack, player) -> {
 		for (Equip callback : callbacks)
@@ -31,10 +31,10 @@ public final class BlaublesEvents {
 	});
 
 	/**
-	 * Fired whenever it is checked whether an {@link ItemStack} may be removed from a bauble slot. Return {@code false}
+	 * Fired whenever it is checked whether an {@link ItemStack} may be removed from a blauble slot. Return {@code false}
 	 * to deny. Like {@link #EQUIP} this is a side-effect free permission check.
 	 * <p>
-	 * Only fires on the server and runs in addition to {@link IBauble#canUnequip(BaubleType, ItemStack, Player)}.
+	 * Only fires on the server and runs in addition to {@link IBlauble#canUnequip(BlaubleType, ItemStack, Player)}.
 	 */
 	public static final Event<Unequip> UNEQUIP = EventFactory.createArrayBacked(Unequip.class, callbacks -> (type, stack, player) -> {
 		for (Unequip callback : callbacks)
@@ -44,8 +44,8 @@ public final class BlaublesEvents {
 	});
 
 	/**
-	 * Fired every tick for each {@link ItemStack} currently equipped in a bauble slot, before
-	 * {@link IBauble#onWornTick(BaubleType, ItemStack, Player)}. Fires on the client and server.
+	 * Fired every tick for each {@link ItemStack} currently equipped in a blauble slot, before
+	 * {@link IBlauble#onWornTick(BlaubleType, ItemStack, Player)}. Fires on the client and server.
 	 */
 	public static final Event<WornTick> WORN_TICK = EventFactory.createArrayBacked(WornTick.class, callbacks -> (type, stack, player) -> {
 		for (WornTick callback : callbacks)
@@ -54,16 +54,16 @@ public final class BlaublesEvents {
 
 	@FunctionalInterface
 	public interface Equip {
-		boolean allowEquip(BaubleType type, ItemStack stack, Player player);
+		boolean allowEquip(BlaubleType type, ItemStack stack, Player player);
 	}
 
 	@FunctionalInterface
 	public interface Unequip {
-		boolean allowUnequip(BaubleType type, ItemStack stack, Player player);
+		boolean allowUnequip(BlaubleType type, ItemStack stack, Player player);
 	}
 
 	@FunctionalInterface
 	public interface WornTick {
-		void onWornTick(BaubleType type, ItemStack stack, Player player);
+		void onWornTick(BlaubleType type, ItemStack stack, Player player);
 	}
 }

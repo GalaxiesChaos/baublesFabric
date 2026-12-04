@@ -44,21 +44,21 @@ public final class Blaubles {
 	public static final Identifier ID_ATTACHMENT_BLAUBLES = id("blaubles");
 
 	/**
-	 * Fabric {@link ItemApiLookup} that lets you attach an {@link IBauble} implementation to items that do not
-	 * implement {@link IBauble} themselves. Replaces the NeoForge {@code ItemCapability}.
+	 * Fabric {@link ItemApiLookup} that lets you attach an {@link IBlauble} implementation to items that do not
+	 * implement {@link IBlauble} themselves. Replaces the NeoForge {@code ItemCapability}.
 	 * <p>
-	 * Use {@code Blaubles.LOOKUP_BAUBLE.registerForItems((stack, ctx) -> ..., MyItems.RING)} or
+	 * Use {@code Blaubles.LOOKUP_BLAUBLE.registerForItems((stack, ctx) -> ..., MyItems.RING)} or
 	 * {@code registerSelf(...)}. The context type is {@link Void}, always pass {@code null}.
 	 */
-	public static final ItemApiLookup<IBauble, Void> LOOKUP_BAUBLE = ItemApiLookup.get(id("bauble"), IBauble.class, Void.class);
+	public static final ItemApiLookup<IBlauble, Void> LOOKUP_BLAUBLE = ItemApiLookup.get(id("blauble"), IBlauble.class, Void.class);
 
 	/**
-	 * {@link DataComponentType} used to create an {@link ItemStack} equipable in the given {@link BaubleType}.
-	 * Registered by blaubles 2 as {@code blaubles:bauble}.
+	 * {@link DataComponentType} used to create an {@link ItemStack} equipable in the given {@link BlaubleType}.
+	 * Registered by blaubles 2 as {@code blaubles:blauble}.
 	 */
-	public static final DataComponentType<List<BaubleType>> COMPONENT_BAUBLE = DataComponentType.<List<BaubleType>>builder()
-			.persistent(enumCodec(BaubleType.class).listOf())
-			.networkSynchronized(ByteBufCodecs.<ByteBuf, BaubleType>list().apply(enumStreamCodec(BaubleType.class)))
+	public static final DataComponentType<List<BlaubleType>> COMPONENT_BLAUBLE = DataComponentType.<List<BlaubleType>>builder()
+			.persistent(enumCodec(BlaubleType.class).listOf())
+			.networkSynchronized(ByteBufCodecs.<ByteBuf, BlaubleType>list().apply(enumStreamCodec(BlaubleType.class)))
 			.build();
 
 	/**

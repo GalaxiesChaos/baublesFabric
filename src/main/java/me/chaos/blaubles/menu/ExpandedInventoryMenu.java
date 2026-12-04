@@ -19,7 +19,7 @@ import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import me.chaos.blaubles.BlaublesHolderAttachment;
 import me.chaos.blaubles.ModRegistry;
-import me.chaos.blaubles.api.BaubleType;
+import me.chaos.blaubles.api.BlaubleType;
 import me.chaos.blaubles.api.Blaubles;
 
 import java.util.List;
@@ -124,15 +124,15 @@ public class ExpandedInventoryMenu extends AbstractCraftingMenu {
 				int slot = i * 4 + ii;
 				if (slot >= BlaublesHolderAttachment.INVENTORY_SIZE)
 					break;
-				this.addSlot(new BaubleSlot(holder, slot, i * 19 + 77, ii * 18 + 8));
+				this.addSlot(new BlaubleSlot(holder, slot, i * 19 + 77, ii * 18 + 8));
 			}
 	}
 
 	/**
-	 * Tries to merge {@code stack} into the bauble slot with the given menu index.
+	 * Tries to merge {@code stack} into the blauble slot with the given menu index.
 	 * @return {@code true} if the stack still has to be handled (not or only partially moved), {@code false} if it was fully moved.
 	 */
-	private boolean baubleMoveStack(ItemStack stack, int slotId) {
+	private boolean blaubleMoveStack(ItemStack stack, int slotId) {
 		Slot slot = getSlot(slotId);
 		if (!slot.hasItem()) {
 			if (!slot.mayPlace(stack))
@@ -169,13 +169,13 @@ public class ExpandedInventoryMenu extends AbstractCraftingMenu {
 			itemstack = itemstack1.copy();
 
 			// blaubles -> inventory
-			if (slot instanceof BaubleSlot baubleSlot) {
-				if (!baubleSlot.mayPickup(pPlayer))
+			if (slot instanceof BlaubleSlot blaubleSlot) {
+				if (!blaubleSlot.mayPickup(pPlayer))
 					return ItemStack.EMPTY;
 				if (this.moveItemStackTo(itemstack1, 9, 45, false)) {
 					if (itemstack1.isEmpty()) {
 						slot.set(ItemStack.EMPTY);
-						baubleSlot.notifyUnequipped(pPlayer, itemstack);
+						blaubleSlot.notifyUnequipped(pPlayer, itemstack);
 					} else {
 						slot.setChanged();
 					}
@@ -186,16 +186,16 @@ public class ExpandedInventoryMenu extends AbstractCraftingMenu {
 			EquipmentSlot equipmentslot = pPlayer.getEquipmentSlotForItem(itemstack);
 
 			// Inventory -> blaubles
-			if (Blaubles.API.isBaubleItem(itemstack1)) {
+			if (Blaubles.API.isBlaubleItem(itemstack1)) {
 				if (itemstack1.is(Blaubles.Tags.ITEM_TRINKET)) {
 					for (int i = 0; i < BlaublesHolderAttachment.INVENTORY_SIZE && !itemstack1.isEmpty(); i++)
-						if (!baubleMoveStack(itemstack1, blaublesInvIdStart + i))
+						if (!blaubleMoveStack(itemstack1, blaublesInvIdStart + i))
 							break;
 				} else {
-					for (BaubleType type : Blaubles.API.getBaubleTypes(itemstack1)) {
+					for (BlaubleType type : Blaubles.API.getBlaubleTypes(itemstack1)) {
 						if (itemstack1.isEmpty())
 							break;
-						if (!baubleMoveStack(itemstack1, blaublesInvIdStart + type.ordinal()))
+						if (!blaubleMoveStack(itemstack1, blaublesInvIdStart + type.ordinal()))
 							break;
 					}
 				}
@@ -204,7 +204,7 @@ public class ExpandedInventoryMenu extends AbstractCraftingMenu {
 					return ItemStack.EMPTY;
 				}
 				slot.setChanged();
-				// Anything that did not fit into a bauble slot falls through to the vanilla behaviour.
+				// Anything that did not fit into a blauble slot falls through to the vanilla behaviour.
 				itemstack = itemstack1.copy();
 			}
 

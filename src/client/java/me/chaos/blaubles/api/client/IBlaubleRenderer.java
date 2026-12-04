@@ -12,40 +12,40 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import me.chaos.blaubles.api.BaubleRenderContext;
-import me.chaos.blaubles.api.BaubleType;
-import me.chaos.blaubles.api.IBauble;
+import me.chaos.blaubles.api.BlaubleRenderContext;
+import me.chaos.blaubles.api.BlaubleType;
+import me.chaos.blaubles.api.IBlauble;
 import org.joml.Vector3f;
 
 
 /**
- * The renderer interface for an {@link IBauble} implementation. Must be registered via {@link BlaublesClientAPI#registerRenderer(net.minecraft.resources.Identifier, IBaubleRenderer)} (e.g. from your {@code ClientModInitializer}).
- * @see <a href=https://github.com/Tanticle/blaubles/wiki/Rendering-Your-Bauble>blaubles 2 Wiki on Rendering</a>
+ * The renderer interface for an {@link IBlauble} implementation. Must be registered via {@link BlaublesClientAPI#registerRenderer(net.minecraft.resources.Identifier, IBlaubleRenderer)} (e.g. from your {@code ClientModInitializer}).
+ * @see <a href=https://github.com/Tanticle/blaubles/wiki/Rendering-Your-Blauble>blaubles 2 Wiki on Rendering</a>
  * @author Tom Tanticle
  */
-public interface IBaubleRenderer<CTX extends BaubleRenderContext> {
+public interface IBlaubleRenderer<CTX extends BlaubleRenderContext> {
 
 	/**
-	 * Constructor method for the {@link BaubleRenderContext} for this renderer. Any custom data regarding the given
-	 * {@link Avatar} entity, the {@link Level}, the used {@link BaubleType} or the given bauble {@link ItemStack}. <br><br>
-	 * When needing data beyond the {@link BaubleType} or the bauble {@link ItemStack}, one should implement the
-	 * {@link BaubleRenderContext} class in an object of their own to create, populate and return it here. It is then passed to the
+	 * Constructor method for the {@link BlaubleRenderContext} for this renderer. Any custom data regarding the given
+	 * {@link Avatar} entity, the {@link Level}, the used {@link BlaubleType} or the given blauble {@link ItemStack}. <br><br>
+	 * When needing data beyond the {@link BlaubleType} or the blauble {@link ItemStack}, one should implement the
+	 * {@link BlaubleRenderContext} class in an object of their own to create, populate and return it here. It is then passed to the
 	 * individual rendering methods. Alternatively, if no additional information is needed,
-	 * {@link BaubleRenderContext#create(ItemStack, BaubleType)} may be used for a default implementation.
-	 * @param stack The {@link ItemStack} of the bauble currently being renderer.
-	 * @param slot The {@link BaubleType} slot currently being renderer.
+	 * {@link BlaubleRenderContext#create(ItemStack, BlaubleType)} may be used for a default implementation.
+	 * @param stack The {@link ItemStack} of the blauble currently being renderer.
+	 * @param slot The {@link BlaubleType} slot currently being renderer.
 	 * @param avatar The current {@link Avatar} entity currently being renderer. Will be a {@link Player} or a {@link net.minecraft.world.entity.decoration.Mannequin}.
 	 * @param level THe currently active {@link Level} being renderer.
-	 * @return A custom or the default implementation of {@link BaubleRenderContext}.
+	 * @return A custom or the default implementation of {@link BlaubleRenderContext}.
 	 */
-	CTX prepareRenderState(ItemStack stack, BaubleType slot, Avatar avatar, Level level);
+	CTX prepareRenderState(ItemStack stack, BlaubleType slot, Avatar avatar, Level level);
 
     /**
      * Rendering method for the head model part.
      * @param pose The given {@link PoseStack}. Comes pre-transformed with the underlying player model type.
      * @param nodeCollector The given {@link SubmitNodeCollector} of the rendering pass.
 	 * @param avatarState The {@link AvatarRenderState} of the rendering {@link Avatar} entity.
-	 * @param context The implementation of {@link BaubleRenderContext} for this renderer.
+	 * @param context The implementation of {@link BlaubleRenderContext} for this renderer.
      */
     default void renderBody(PoseStack pose,
 							SubmitNodeCollector nodeCollector,
@@ -57,7 +57,7 @@ public interface IBaubleRenderer<CTX extends BaubleRenderContext> {
      * @param pose The given {@link PoseStack}. Comes pre-transformed with the underlying player model type.
      * @param nodeCollector The given {@link SubmitNodeCollector} of the rendering pass.
 	 * @param avatarState The {@link AvatarRenderState} of the rendering {@link Avatar} entity.
-	 * @param context The implementation of {@link BaubleRenderContext} for this renderer.
+	 * @param context The implementation of {@link BlaubleRenderContext} for this renderer.
      */
     default void renderHead(PoseStack pose,
 							SubmitNodeCollector nodeCollector,
@@ -69,7 +69,7 @@ public interface IBaubleRenderer<CTX extends BaubleRenderContext> {
      * @param pose The given {@link PoseStack}. Comes pre-transformed with the underlying player model type.
      * @param nodeCollector The given {@link SubmitNodeCollector} of the rendering pass.
 	 * @param avatarState The {@link AvatarRenderState} of the rendering {@link Avatar} entity.
-	 * @param context The implementation of {@link BaubleRenderContext} for this renderer.
+	 * @param context The implementation of {@link BlaubleRenderContext} for this renderer.
      * @param arm The currently rendered {@link HumanoidArm}.
      * @param isThinModel Whether the current player model type is the thin Alex variant.
      */
@@ -85,7 +85,7 @@ public interface IBaubleRenderer<CTX extends BaubleRenderContext> {
      * @param pose The given {@link PoseStack}. Comes pre-transformed with the underlying player model type.
      * @param nodeCollector The given {@link SubmitNodeCollector} of the rendering pass.
 	 * @param avatarState The {@link AvatarRenderState} of the rendering {@link Avatar} entity.
-	 * @param context The implementation of {@link BaubleRenderContext} for this renderer.
+	 * @param context The implementation of {@link BlaubleRenderContext} for this renderer.
      * @param leg The currently rendered {@link HumanoidLeg}.
      */
     default void renderLeg(PoseStack pose,
