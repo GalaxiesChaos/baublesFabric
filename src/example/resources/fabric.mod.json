@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "blaubles_example",
+	"version": "${version}",
+	"name": "blaubles 2 Example",
+	"description": "Example addon for blaubles 2. Development environment only.",
+	"authors": [
+		"Tom Tanticle (original NeoForge mod)"
+	],
+	"license": "CC-BY-NC-SA-3.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"me.chaos.blaubles_example.blaublesExample"
+		],
+		"client": [
+			"me.chaos.blaubles_example.blaublesExampleClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"blaubles": "*",
+		"fabric-api": "*"
+	}
+}

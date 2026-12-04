@@ -1,0 +1,19 @@
+{
+  "key.blaubles.inventory": "blaubles Inventory",
+  "key.blaubles.toggle_debug": "Toggle blaubles Debug Renderer",
+
+  "button.blaubles.normal": "Normal",
+  "button.blaubles.blaubles": "blaubles",
+
+  "name.blaubles.bauble": "Bauble",
+  "name.blaubles.amulet": "Amulet",
+  "name.blaubles.ring": "Ring",
+  "name.blaubles.belt": "Belt",
+  "name.blaubles.head": "Head",
+  "name.blaubles.body": "Body",
+  "name.blaubles.charm": "Charm",
+  "name.blaubles.any": "Trinket",
+
+  "msg.blaubles.debug_on": "Enabled blaubles debug renderer.",
+  "msg.blaubles.debug_off": "Disabled blaubles debug renderer."
+}
