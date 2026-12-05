@@ -112,7 +112,7 @@ publishing {
 			pom {
 				name.set("BaublesFabric")
 				description.set("An small library for adding trinkets etc to Minecraft(You should know this by now)")
-				url.set("https://github.com/GalaxiesChaos/blaublesFabric")
+				url.set("https://github.com/GalaxiesChaos/baublesFabric")
 				licenses {
 					license {
 						name.set("CC BY-NC-SA 3.0")
@@ -120,9 +120,9 @@ publishing {
 					}
 				}
 				scm {
-					url.set("https://github.com/GalaxiesChaos/blaublesFabric")
-					connection.set("scm:git:https://github.com/GalaxiesChaos/blaublesFabric.git")
-					developerConnection.set("scm:git:ssh://git@github.com/GalaxiesChaos/blaublesFabric.git")
+					url.set("https://github.com/GalaxiesChaos/baublesFabric")
+					connection.set("scm:git:https://github.com/GalaxiesChaos/baublesFabric.git")
+					developerConnection.set("scm:git:ssh://git@github.com/GalaxiesChaos/baublesFabric.git")
 				}
 			}
 		}

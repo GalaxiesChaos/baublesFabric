@@ -9,8 +9,8 @@
 		"Chaos (Fabric port)"
 	],
 	"contact": {
-		"sources": "https://github.com/GalaxiesChaos/blaublesFabric",
-		"issues": "https://github.com/GalaxiesChaos/blaublesFabric/issues"
+		"sources": "https://github.com/GalaxiesChaos/baublesFabric",
+		"issues": "https://github.com/GalaxiesChaos/baublesFabric/issues"
 	},
 	"license": "CC-BY-NC-SA-3.0",
 	"icon": "assets/baubles/textures/gui/baubles_button.png",

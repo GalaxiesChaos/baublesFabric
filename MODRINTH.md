@@ -43,7 +43,7 @@ and `baubles:any` for items that fit everywhere.
 Implement `IBauble` on your item to react when it is equipped, worn every tick or taken off (or to block taking off
 a cursed item), register an `IBaubleRenderer` to draw it on the player, and listen to `BaublesEvents` to allow or deny
 equipping. Full documentation and examples are in the
-[README on GitHub](https://github.com/GalaxiesChaos/blaublesFabric#readme).
+[README on GitHub](https://github.com/GalaxiesChaos/baublesFabric#readme).
 
 ---
 
@@ -60,4 +60,4 @@ Required on **both the client and the server**.
 Original Baubles 2 by **Tom Tanticle**. Fabric port by **Chaos**.
 Licensed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
 
-Found a bug? Report it on the [issue tracker](https://github.com/GalaxiesChaos/blaublesFabric/issues).
+Found a bug? Report it on the [issue tracker](https://github.com/GalaxiesChaos/baublesFabric/issues).
