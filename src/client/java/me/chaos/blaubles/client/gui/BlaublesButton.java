@@ -5,10 +5,15 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.input.InputWithModifiers;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ServerboundContainerClosePacket;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import me.chaos.blaubles.api.Blaubles;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import me.chaos.blaubles.networking.ServerboundOpenBlaublesInvPacket;
@@ -32,10 +37,35 @@ public class BlaublesButton extends AbstractButton {
 
 	@Override
 	public void onPress(InputWithModifiers input) {
-		if(parent instanceof ExpandedInventoryScreen) {
-			Minecraft.getInstance().setScreenAndShow(new InventoryScreen(Minecraft.getInstance().player));
-		} else {
+		if (parent instanceof ExpandedInventoryScreen)
+			switchToNormalInventory();
+		else
 			ClientPlayNetworking.send(new ServerboundOpenBlaublesInvPacket());
+	}
+
+	/** Leaves the Blaubles inventory for the vanilla one (the creative "Inventory" tab when in creative mode). */
+	private static void switchToNormalInventory() {
+		Minecraft minecraft = Minecraft.getInstance();
+		LocalPlayer player = minecraft.player;
+		if (player == null)
+			return;
+
+		// Tell the server the Blaubles menu is closed, like pressing Esc would. The screen is replaced directly instead of
+		// being closed first, so there is no frame without a screen in between.
+		player.connection.send(new ServerboundContainerClosePacket(player.containerMenu.containerId));
+		player.containerMenu = player.inventoryMenu;
+
+		if (player.hasInfiniteMaterials()) {
+			CreativeModeInventoryScreen screen = new CreativeModeInventoryScreen(player, player.connection.enabledFeatures(),
+					minecraft.options.operatorItemsTab().get());
+			minecraft.gui.setScreen(screen);
+			// Otherwise the creative screen opens on whichever item tab was last used.
+			CreativeModeTabs.allTabs().stream()
+					.filter(tab -> tab.getType() == CreativeModeTab.Type.INVENTORY)
+					.findFirst()
+					.ifPresent(screen::setSelectedTab);
+		} else {
+			minecraft.gui.setScreen(new InventoryScreen(player));
 		}
 	}
 

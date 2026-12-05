@@ -31,6 +31,7 @@ public class BlaublesExample implements ModInitializer {
 	// A plain item that is made a blauble through the blaubles:blauble data component (body + amulet slot).
 	public static final Item ITEM_RING_2 = register(ID_2, key -> new Item(new Item.Properties()
 			.setId(key)
+			.stacksTo(1)
 			.rarity(Rarity.RARE)
 			.component(Blaubles.COMPONENT_BLAUBLE, List.of(BlaubleType.BODY, BlaubleType.AMULET))));
 
