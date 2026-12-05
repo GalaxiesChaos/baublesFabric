@@ -5,7 +5,6 @@
 	"name": "Baubles 2",
 	"description": "Adding a new touch of bling to Minecraft. (Fabric port)",
 	"authors": [
-		"Tom Tanticle (original NeoForge mod)",
 		"Chaos (Fabric port)"
 	],
 	"contact": {
