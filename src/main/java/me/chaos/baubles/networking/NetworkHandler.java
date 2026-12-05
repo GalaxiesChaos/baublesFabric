@@ -1,4 +1,4 @@
-package me.chaos.blaubles.networking;
+package me.chaos.baubles.networking;
 
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -9,15 +9,15 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import org.jspecify.annotations.Nullable;
-import me.chaos.blaubles.menu.ExpandedInventoryMenu;
+import me.chaos.baubles.menu.ExpandedInventoryMenu;
 
 public final class NetworkHandler {
 
 	private NetworkHandler() { }
 
 	public static void register() {
-		PayloadTypeRegistry.serverboundPlay().register(ServerboundOpenblaublesInvPacket.TYPE, ServerboundOpenblaublesInvPacket.STREAM_CODEC);
-		ServerPlayNetworking.registerGlobalReceiver(ServerboundOpenblaublesInvPacket.TYPE,
+		PayloadTypeRegistry.serverboundPlay().register(ServerboundOpenBaublesInvPacket.TYPE, ServerboundOpenBaublesInvPacket.STREAM_CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(ServerboundOpenBaublesInvPacket.TYPE,
 				(packet, context) -> serverHandleOpenInv(context.player()));
 	}
 

@@ -1,4 +1,4 @@
-package me.chaos.blaubles_example;
+package me.chaos.baubles_example;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -8,12 +8,12 @@ import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import me.chaos.blaubles.api.BaubleRenderContext;
-import me.chaos.blaubles.api.BaubleType;
-import me.chaos.blaubles.api.client.IBaubleRenderer;
+import me.chaos.baubles.api.BaubleRenderContext;
+import me.chaos.baubles.api.BaubleType;
+import me.chaos.baubles.api.client.IBaubleRenderer;
 
 /**
- * Renders translucent white boxes as placeholder visuals for the example blaubles.
+ * Renders translucent white boxes as placeholder visuals for the example baubles.
  */
 public class TestRingRenderer implements IBaubleRenderer<BaubleRenderContext> {
 

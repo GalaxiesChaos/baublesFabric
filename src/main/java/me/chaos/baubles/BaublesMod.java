@@ -1,27 +1,27 @@
-package me.chaos.blaubles;
+package me.chaos.baubles;
 
-import me.chaos.blaubles.api.*;
+import me.chaos.baubles.api.*;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
-import me.chaos.blaubles.api.*;
-import me.chaos.blaubles.networking.NetworkHandler;
+import me.chaos.baubles.api.*;
+import me.chaos.baubles.networking.NetworkHandler;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class blaublesMod implements ModInitializer, IblaublesAPI {
+public class BaublesMod implements ModInitializer, IBaublesAPI {
 
 	@Override
 	public void onInitialize() {
-		blaubles.API = this;
+		Baubles.API = this;
 		ModRegistry.init();
 		NetworkHandler.register();
-		blaublesEventHandlers.register();
+		BaublesEventHandlers.register();
 	}
 
-	// blaubles API Implementation
+	// baubles API Implementation
 
 	@Override
 	public boolean hasBaubleImplementation(ItemStack stack) {
@@ -32,7 +32,7 @@ public class blaublesMod implements ModInitializer, IblaublesAPI {
 	public @Nullable IBauble getBaubleImplementation(ItemStack stack) {
 		if (stack.isEmpty())
 			return null;
-		return stack.getItem() instanceof IBauble b ? b : blaubles.LOOKUP_BAUBLE.find(stack, null);
+		return stack.getItem() instanceof IBauble b ? b : Baubles.LOOKUP_BAUBLE.find(stack, null);
 	}
 
 	@Override
@@ -44,7 +44,7 @@ public class blaublesMod implements ModInitializer, IblaublesAPI {
 	public List<BaubleType> getBaubleTypes(ItemStack stack) {
 		if (!isBaubleItem(stack))
 			return new ArrayList<>();
-		List<BaubleType> fromComponent = stack.get(blaubles.COMPONENT_BAUBLE);
+		List<BaubleType> fromComponent = stack.get(Baubles.COMPONENT_BAUBLE);
 		if (fromComponent != null)
 			return fromComponent;
 		List<BaubleType> list = new ArrayList<>();
@@ -55,7 +55,7 @@ public class blaublesMod implements ModInitializer, IblaublesAPI {
 	}
 
 	@Override
-	public IblaublesHolder getblaublesInventory(Avatar player) {
-		return new blaublesHolderAttachment(player);
+	public IBaublesHolder getBaublesInventory(Avatar player) {
+		return new BaublesHolderAttachment(player);
 	}
 }

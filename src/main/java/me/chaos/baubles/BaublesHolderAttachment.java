@@ -1,35 +1,35 @@
-package me.chaos.blaubles;
+package me.chaos.baubles;
 
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
-import me.chaos.blaubles.api.BaubleType;
-import me.chaos.blaubles.api.IblaublesHolder;
+import me.chaos.baubles.api.BaubleType;
+import me.chaos.baubles.api.IBaublesHolder;
 
 /**
- * A lightweight view onto the {@link ModRegistry#ATTACHMENT_blaubles} attachment of an {@link Avatar}. It is both the
- * public {@link IblaublesHolder} API object and the {@link Container} that backs the bauble slots of the expanded
+ * A lightweight view onto the {@link ModRegistry#ATTACHMENT_BAUBLES} attachment of an {@link Avatar}. It is both the
+ * public {@link IBaublesHolder} API object and the {@link Container} that backs the bauble slots of the expanded
  * inventory menu. All state lives in the attachment, so any number of views of the same avatar are consistent.
  */
-public class blaublesHolderAttachment implements IblaublesHolder, Container {
+public class BaublesHolderAttachment implements IBaublesHolder, Container {
 
-	public static final int INVENTORY_SIZE = IblaublesHolder.INVENTORY_SIZE;
+	public static final int INVENTORY_SIZE = IBaublesHolder.INVENTORY_SIZE;
 
 	private final Avatar avatar;
 
-	public blaublesHolderAttachment(Avatar avatar) {
+	public BaublesHolderAttachment(Avatar avatar) {
 		this.avatar = avatar;
 	}
 
-	private blaublesData data() {
-		return avatar.getAttachedOrCreate(ModRegistry.ATTACHMENT_blaubles);
+	private BaublesData data() {
+		return avatar.getAttachedOrCreate(ModRegistry.ATTACHMENT_BAUBLES);
 	}
 
-	private void publish(blaublesData data) {
+	private void publish(BaublesData data) {
 		// Setting a new object makes Fabric sync the attachment (server) and persist it.
-		avatar.setAttached(ModRegistry.ATTACHMENT_blaubles, data);
+		avatar.setAttached(ModRegistry.ATTACHMENT_BAUBLES, data);
 	}
 
 	public Avatar getAvatar() {
@@ -41,7 +41,7 @@ public class blaublesHolderAttachment implements IblaublesHolder, Container {
 		return avatar instanceof Player player ? player : null;
 	}
 
-	// IblaublesHolder
+	// IBaublesHolder
 
 	@Override
 	public ItemStack getBaubleInSlot(BaubleType type) {
@@ -121,6 +121,6 @@ public class blaublesHolderAttachment implements IblaublesHolder, Container {
 
 	@Override
 	public void clearContent() {
-		publish(blaublesData.empty());
+		publish(BaublesData.empty());
 	}
 }

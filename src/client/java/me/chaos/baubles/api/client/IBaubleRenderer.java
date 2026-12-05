@@ -1,4 +1,4 @@
-package me.chaos.blaubles.api.client;
+package me.chaos.baubles.api.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -12,15 +12,15 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import me.chaos.blaubles.api.BaubleRenderContext;
-import me.chaos.blaubles.api.BaubleType;
-import me.chaos.blaubles.api.IBauble;
+import me.chaos.baubles.api.BaubleRenderContext;
+import me.chaos.baubles.api.BaubleType;
+import me.chaos.baubles.api.IBauble;
 import org.joml.Vector3f;
 
 
 /**
- * The renderer interface for an {@link IBauble} implementation. Must be registered via {@link blaublesClientAPI#registerRenderer(net.minecraft.resources.Identifier, IBaubleRenderer)} (e.g. from your {@code ClientModInitializer}).
- * @see <a href=https://github.com/Tanticle/blaubles/wiki/Rendering-Your-Bauble>blaubles 2 Wiki on Rendering</a>
+ * The renderer interface for an {@link IBauble} implementation. Must be registered via {@link BaublesClientAPI#registerRenderer(net.minecraft.resources.Identifier, IBaubleRenderer)} (e.g. from your {@code ClientModInitializer}).
+ * @see <a href=https://github.com/Tanticle/baubles/wiki/Rendering-Your-Bauble>baubles 2 Wiki on Rendering</a>
  * @author Tom Tanticle
  */
 public interface IBaubleRenderer<CTX extends BaubleRenderContext> {

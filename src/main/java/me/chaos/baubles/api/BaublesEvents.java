@@ -1,4 +1,4 @@
-package me.chaos.blaubles.api;
+package me.chaos.baubles.api;
 
 import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.EventFactory;
@@ -6,15 +6,15 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Fabric events related to the blaubles mod. Replaces the NeoForge {@code blaublesEvent} classes.
+ * Fabric events related to the baubles mod. Replaces the NeoForge {@code baublesEvent} classes.
  * <p>
  * "Cancellable" events use a boolean return value: return {@code false} to cancel (the first listener that returns
  * {@code false} wins), {@code true} to let the action proceed.
  * @author Tom Tanticle (Fabric port)
  */
-public final class blaublesEvents {
+public final class BaublesEvents {
 
-	private blaublesEvents() { }
+	private BaublesEvents() { }
 
 	/**
 	 * Fired whenever it is checked whether an {@link ItemStack} may be put into a bauble slot. Return {@code false}

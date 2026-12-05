@@ -1,9 +1,9 @@
-package me.chaos.blaubles.api;
+package me.chaos.baubles.api;
 
 import net.minecraft.world.item.ItemStack;
 
 /**
- * A dataclass used to pass information to the rendering pass of the blaubles render layer.
+ * A dataclass used to pass information to the rendering pass of the baubles render layer.
  * If additional information is needed, extend this class and return an instance from
  * {@code IBaubleRenderer#prepareRenderState}. Alternatively, if no additional data is needed,
  * {@link BaubleRenderContext#create(ItemStack, BaubleType)} may be used for a default implementation.
@@ -11,11 +11,11 @@ import net.minecraft.world.item.ItemStack;
  */
 public abstract class BaubleRenderContext {
 
-	private final ItemStack blaublestack;
+	private final ItemStack baubleStack;
 	private final BaubleType baubleType;
 
-	public BaubleRenderContext(ItemStack blaublestack, BaubleType baubleType) {
-		this.blaublestack = blaublestack;
+	public BaubleRenderContext(ItemStack baubleStack, BaubleType baubleType) {
+		this.baubleStack = baubleStack;
 		this.baubleType = baubleType;
 	}
 
@@ -23,15 +23,15 @@ public abstract class BaubleRenderContext {
 	 * Convenience method to create a default implementation of {@link BaubleRenderContext} only containing the necessary
 	 * {@link BaubleType} slot and the given bauble {@link ItemStack}.
 	 */
-	public static BaubleRenderContext create(ItemStack blaublestack, BaubleType baubleType) {
-		return new BaubleRenderContext(blaublestack, baubleType) { };
+	public static BaubleRenderContext create(ItemStack baubleStack, BaubleType baubleType) {
+		return new BaubleRenderContext(baubleStack, baubleType) { };
 	}
 
 	public BaubleType baubleType() {
 		return baubleType;
 	}
 
-	public ItemStack blaublestack() {
-		return blaublestack;
+	public ItemStack baubleStack() {
+		return baubleStack;
 	}
 }

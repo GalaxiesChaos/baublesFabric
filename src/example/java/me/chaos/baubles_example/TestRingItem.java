@@ -1,10 +1,10 @@
-package me.chaos.blaubles_example;
+package me.chaos.baubles_example;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import me.chaos.blaubles.api.BaubleType;
-import me.chaos.blaubles.api.IBauble;
+import me.chaos.baubles.api.BaubleType;
+import me.chaos.baubles.api.IBauble;
 
 public class TestRingItem extends Item implements IBauble {
 

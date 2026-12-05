@@ -1,4 +1,4 @@
-package me.chaos.blaubles.menu;
+package me.chaos.baubles.menu;
 
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
 import net.minecraft.resources.Identifier;
@@ -17,10 +17,10 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import me.chaos.blaubles.blaublesHolderAttachment;
-import me.chaos.blaubles.ModRegistry;
-import me.chaos.blaubles.api.BaubleType;
-import me.chaos.blaubles.api.blaubles;
+import me.chaos.baubles.BaublesHolderAttachment;
+import me.chaos.baubles.ModRegistry;
+import me.chaos.baubles.api.BaubleType;
+import me.chaos.baubles.api.Baubles;
 
 import java.util.List;
 import java.util.Optional;
@@ -44,16 +44,16 @@ public class ExpandedInventoryMenu extends AbstractCraftingMenu {
 	private final ResultContainer resultSlots = new ResultContainer();
 	private final Player player;
 
-	private final int blaublesInvIdStart;
+	private final int baublesInvIdStart;
 
 	/**
-	 * Used by both the server (via the {@code MenuProvider}) and the client (via the {@code MenuType}). The blaubles
+	 * Used by both the server (via the {@code MenuProvider}) and the client (via the {@code MenuType}). The baubles
 	 * container is a view onto the attachment of the inventory's player, which is correct on both sides.
 	 */
 	public ExpandedInventoryMenu(int containerId, Inventory playerInventory) {
 		super(ModRegistry.MENU_EXPANDED_INVENTORY, containerId, 2, 2);
 		this.player = playerInventory.player;
-		blaublesHolderAttachment blaubles = new blaublesHolderAttachment(playerInventory.player);
+		BaublesHolderAttachment holder = new BaublesHolderAttachment(playerInventory.player);
 
 		// Crafting Slots
 		this.addSlot(new ResultSlot(playerInventory.player, this.craftSlots, this.resultSlots, 0, 154, 28));
@@ -117,14 +117,14 @@ public class ExpandedInventoryMenu extends AbstractCraftingMenu {
 			}
 		});
 
-		// blaubles
-		this.blaublesInvIdStart = this.slots.size();
+		// baubles
+		this.baublesInvIdStart = this.slots.size();
 		for (int i = 0; i < 2; i++)
 			for (int ii = 0; ii < 4; ii++) {
 				int slot = i * 4 + ii;
-				if (slot >= blaublesHolderAttachment.INVENTORY_SIZE)
+				if (slot >= BaublesHolderAttachment.INVENTORY_SIZE)
 					break;
-				this.addSlot(new blaubleslot(blaubles, slot, i * 19 + 77, ii * 18 + 8));
+				this.addSlot(new BaubleSlot(holder, slot, i * 19 + 77, ii * 18 + 8));
 			}
 	}
 
@@ -168,14 +168,14 @@ public class ExpandedInventoryMenu extends AbstractCraftingMenu {
 			ItemStack itemstack1 = slot.getItem();
 			itemstack = itemstack1.copy();
 
-			// blaubles -> inventory
-			if (slot instanceof blaubleslot blaubleslot) {
-				if (!blaubleslot.mayPickup(pPlayer))
+			// baubles -> inventory
+			if (slot instanceof BaubleSlot baubleSlot) {
+				if (!baubleSlot.mayPickup(pPlayer))
 					return ItemStack.EMPTY;
 				if (this.moveItemStackTo(itemstack1, 9, 45, false)) {
 					if (itemstack1.isEmpty()) {
 						slot.set(ItemStack.EMPTY);
-						blaubleslot.notifyUnequipped(pPlayer, itemstack);
+						baubleSlot.notifyUnequipped(pPlayer, itemstack);
 					} else {
 						slot.setChanged();
 					}
@@ -185,17 +185,17 @@ public class ExpandedInventoryMenu extends AbstractCraftingMenu {
 
 			EquipmentSlot equipmentslot = pPlayer.getEquipmentSlotForItem(itemstack);
 
-			// Inventory -> blaubles
-			if (blaubles.API.isBaubleItem(itemstack1)) {
-				if (itemstack1.is(blaubles.Tags.ITEM_TRINKET)) {
-					for (int i = 0; i < blaublesHolderAttachment.INVENTORY_SIZE && !itemstack1.isEmpty(); i++)
-						if (!baubleMoveStack(itemstack1, blaublesInvIdStart + i))
+			// Inventory -> baubles
+			if (Baubles.API.isBaubleItem(itemstack1)) {
+				if (itemstack1.is(Baubles.Tags.ITEM_TRINKET)) {
+					for (int i = 0; i < BaublesHolderAttachment.INVENTORY_SIZE && !itemstack1.isEmpty(); i++)
+						if (!baubleMoveStack(itemstack1, baublesInvIdStart + i))
 							break;
 				} else {
-					for (BaubleType type : blaubles.API.getBaubleTypes(itemstack1)) {
+					for (BaubleType type : Baubles.API.getBaubleTypes(itemstack1)) {
 						if (itemstack1.isEmpty())
 							break;
-						if (!baubleMoveStack(itemstack1, blaublesInvIdStart + type.ordinal()))
+						if (!baubleMoveStack(itemstack1, baublesInvIdStart + type.ordinal()))
 							break;
 					}
 				}

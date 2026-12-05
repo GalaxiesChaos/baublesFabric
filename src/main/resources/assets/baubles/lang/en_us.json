@@ -1,19 +1,23 @@
 {
-  "key.blaubles.inventory": "blaubles Inventory",
-  "key.blaubles.toggle_debug": "Toggle blaubles Debug Renderer",
-
-  "button.blaubles.normal": "Normal",
-  "button.blaubles.blaubles": "blaubles",
-
-  "name.blaubles.bauble": "Bauble",
-  "name.blaubles.amulet": "Amulet",
-  "name.blaubles.ring": "Ring",
-  "name.blaubles.belt": "Belt",
-  "name.blaubles.head": "Head",
-  "name.blaubles.body": "Body",
-  "name.blaubles.charm": "Charm",
-  "name.blaubles.any": "Trinket",
-
-  "msg.blaubles.debug_on": "Enabled blaubles debug renderer.",
-  "msg.blaubles.debug_off": "Disabled blaubles debug renderer."
+  "key.baubles.inventory": "Baubles Inventory",
+  "key.baubles.toggle_debug": "Toggle Baubles Debug Renderer",
+  "button.baubles.normal": "Normal",
+  "button.baubles.baubles": "Baubles",
+  "name.baubles.bauble": "Bauble",
+  "name.baubles.amulet": "Amulet",
+  "name.baubles.ring": "Ring",
+  "name.baubles.belt": "Belt",
+  "name.baubles.head": "Head",
+  "name.baubles.body": "Body",
+  "name.baubles.charm": "Charm",
+  "name.baubles.any": "Trinket",
+  "msg.baubles.debug_on": "Enabled Baubles debug renderer.",
+  "msg.baubles.debug_off": "Disabled Baubles debug renderer.",
+  "tag.item.baubles.amulet": "Amulets",
+  "tag.item.baubles.ring": "Rings",
+  "tag.item.baubles.belt": "Belts",
+  "tag.item.baubles.head": "Head Baubles",
+  "tag.item.baubles.body": "Body Baubles",
+  "tag.item.baubles.charm": "Charms",
+  "tag.item.baubles.any": "Trinkets"
 }

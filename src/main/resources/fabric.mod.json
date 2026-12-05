@@ -1,33 +1,35 @@
 {
 	"schemaVersion": 1,
-	"id": "blaubles",
+	"id": "baubles",
 	"version": "${version}",
-	"name": "blaubles 2",
+	"name": "Baubles 2",
 	"description": "Adding a new touch of bling to Minecraft. (Fabric port)",
 	"authors": [
-		"Tom Tanticle (original NeoForge mod)"
+		"Tom Tanticle (original NeoForge mod)",
+		"Chaos (Fabric port)"
 	],
 	"contact": {
-		"sources": "https://github.com/GalaxiesChaos/blaublesForge"
+		"sources": "https://github.com/GalaxiesChaos/baublesFabric",
+		"issues": "https://github.com/GalaxiesChaos/baublesFabric/issues"
 	},
 	"license": "CC-BY-NC-SA-3.0",
-	"icon": "assets/blaubles/textures/gui/blaubles_button.png",
+	"icon": "assets/baubles/textures/gui/baubles_button.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"me.chaos.blaubles.blaublesMod"
+			"me.chaos.baubles.BaublesMod"
 		],
 		"client": [
-			"me.chaos.blaubles.client.blaublesClient"
+			"me.chaos.baubles.client.BaublesClient"
 		]
 	},
 	"mixins": [
 		{
-			"config": "blaubles.client.mixins.json",
+			"config": "baubles.client.mixins.json",
 			"environment": "client"
 		}
 	],
-	"accessWidener": "blaubles.classtweaker",
+	"accessWidener": "baubles.classtweaker",
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.3",

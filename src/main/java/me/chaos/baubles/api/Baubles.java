@@ -1,4 +1,4 @@
-package me.chaos.blaubles.api;
+package me.chaos.baubles.api;
 
 import io.netty.buffer.ByteBuf;
 import com.mojang.serialization.Codec;
@@ -15,23 +15,23 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 
 /**
- * A static utility class providing all sorts of constants and values for blaubles 2.
+ * A static utility class providing all sorts of constants and values for baubles 2.
  * <p>
- * Client-only API (renderers) lives in {@code me.chaos.blaubles.api.client.blaublesClientAPI}.
+ * Client-only API (renderers) lives in {@code me.chaos.baubles.api.client.BaublesClientAPI}.
  * @author Tom Tanticle (Fabric port)
  * @version 1.0
  */
-public final class blaubles {
+public final class Baubles {
 
 	/**
-	 * The main {@link IblaublesAPI} instance. Set once the mod has been initialised.
+	 * The main {@link IBaublesAPI} instance. Set once the mod has been initialised.
 	 */
-	public static IblaublesAPI API;
+	public static IBaublesAPI API;
 
 	/**
-	 * The mod id for blaubles 2.
+	 * The mod id for baubles 2.
 	 */
-	public static final String MOD_ID = "blaubles";
+	public static final String MOD_ID = "baubles";
 
 	/**
 	 * The current API version. As long as the API version matches, mismatching versions of the mod will work.
@@ -39,22 +39,22 @@ public final class blaubles {
 	public static final String API_VERSION = "1.0";
 
 	/**
-	 * {@link Identifier} that identifies the {@link IblaublesHolder} attachment.
+	 * {@link Identifier} that identifies the {@link IBaublesHolder} attachment.
 	 */
-	public static final Identifier ID_ATTACHMENT_blaubles = id("blaubles");
+	public static final Identifier ID_ATTACHMENT_BAUBLES = id("baubles");
 
 	/**
 	 * Fabric {@link ItemApiLookup} that lets you attach an {@link IBauble} implementation to items that do not
 	 * implement {@link IBauble} themselves. Replaces the NeoForge {@code ItemCapability}.
 	 * <p>
-	 * Use {@code blaubles.LOOKUP_BAUBLE.registerForItems((stack, ctx) -> ..., MyItems.RING)} or
+	 * Use {@code Baubles.LOOKUP_BAUBLE.registerForItems((stack, ctx) -> ..., MyItems.RING)} or
 	 * {@code registerSelf(...)}. The context type is {@link Void}, always pass {@code null}.
 	 */
 	public static final ItemApiLookup<IBauble, Void> LOOKUP_BAUBLE = ItemApiLookup.get(id("bauble"), IBauble.class, Void.class);
 
 	/**
 	 * {@link DataComponentType} used to create an {@link ItemStack} equipable in the given {@link BaubleType}.
-	 * Registered by blaubles 2 as {@code blaubles:bauble}.
+	 * Registered by baubles 2 as {@code baubles:bauble}.
 	 */
 	public static final DataComponentType<List<BaubleType>> COMPONENT_BAUBLE = DataComponentType.<List<BaubleType>>builder()
 			.persistent(enumCodec(BaubleType.class).listOf())
@@ -62,8 +62,8 @@ public final class blaubles {
 			.build();
 
 	/**
-	 * Slot assignment {@link TagKey} definitions for blaubles 2.
-	 * @see <a href=https://github.com/Tanticle/blaubles/wiki/Datapack-Configuration>blaubles 2 Wiki on Datapack Configuration</a>
+	 * Slot assignment {@link TagKey} definitions for baubles 2.
+	 * @see <a href=https://github.com/Tanticle/baubles/wiki/Datapack-Configuration>baubles 2 Wiki on Datapack Configuration</a>
 	 */
 	public static final class Tags {
 
@@ -81,7 +81,7 @@ public final class blaubles {
 	}
 
 	/**
-	 * Texture path constants as {@link Identifier} for blaubles 2.
+	 * Texture path constants as {@link Identifier} for baubles 2.
 	 */
 	public static final class Textures {
 
@@ -93,11 +93,11 @@ public final class blaubles {
 		public static final Identifier PLACEHOLDER_RING = id("container/slot/ring");
 
 		public static final Identifier UI_EXPANDED_INV = id("textures/gui/expanded_inventory.png");
-		public static final Identifier UI_blaubles_BUTTON = id("textures/gui/blaubles_button.png");
+		public static final Identifier UI_BAUBLES_BUTTON = id("textures/gui/baubles_button.png");
 	}
 
 	/**
-	 * Network Packet ids as {@link Identifier} for blaubles 2.
+	 * Network Packet ids as {@link Identifier} for baubles 2.
 	 */
 	public static final class Networking {
 

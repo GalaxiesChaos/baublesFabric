@@ -1,7 +1,6 @@
-package me.chaos.blaubles.client.rendering;
+package me.chaos.baubles.client.rendering;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -12,15 +11,15 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.PlayerModelType;
 
 import java.util.List;
-import me.chaos.blaubles.api.BaubleRenderContext;
-import me.chaos.blaubles.api.client.blaublesClientAPI;
-import me.chaos.blaubles.api.client.IBaubleRenderer;
+import me.chaos.baubles.api.BaubleRenderContext;
+import me.chaos.baubles.api.client.BaublesClientAPI;
+import me.chaos.baubles.api.client.IBaubleRenderer;
 
-public class blaublesRenderLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
+public class BaublesRenderLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 
     private static final float BODY_OFFSET = 0.75F;
 
-    public blaublesRenderLayer(RenderLayerParent<AvatarRenderState, PlayerModel> pRenderer) {
+    public BaublesRenderLayer(RenderLayerParent<AvatarRenderState, PlayerModel> pRenderer) {
         super(pRenderer);
     }
 
@@ -33,11 +32,11 @@ public class blaublesRenderLayer extends RenderLayer<AvatarRenderState, PlayerMo
 
 	@SuppressWarnings("unchecked")
 	private <CTX extends BaubleRenderContext> void render(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, AvatarRenderState state) {
-		List<blaublesClientAPI.RenderEntry> entries = state.getData(blaublesClientAPI.CONTEXT_blaubles);
+		List<BaublesClientAPI.RenderEntry> entries = state.getData(BaublesClientAPI.CONTEXT_BAUBLES);
 		if(entries == null)
 			return;
 		entries.forEach((entry) -> {
-			IBaubleRenderer<CTX> renderer = (IBaubleRenderer<CTX>)blaublesClientAPI.getRenderer(entry.itemId());
+			IBaubleRenderer<CTX> renderer = (IBaubleRenderer<CTX>)BaublesClientAPI.getRenderer(entry.itemId());
 			if(renderer == null)
 				return;
 			CTX context = (CTX)entry.context();
@@ -101,14 +100,13 @@ public class blaublesRenderLayer extends RenderLayer<AvatarRenderState, PlayerMo
         pose.popPose();
     }
 
+    /**
+     * Moves the pose onto the given body part exactly like vanilla layers (held items, worn skulls) do: first the
+     * model root, then the part itself, using the part's own transform so rotations happen in the same order.
+     */
     private void translateAndRotate(PoseStack pose, ModelPart part) {
-        pose.translate(part.x / 16.0F, part.y / 16.0F, part.z / 16.0F);
-        if (part.xRot != 0.0F || part.yRot != 0.0F || part.zRot != 0.0F) {
-            // Equivalent to the former Quaternionf().rotationZYX(zRot, yRot, xRot)
-            pose.rotate(Axis.XP, part.xRot);
-            pose.rotate(Axis.YP, part.yRot);
-            pose.rotate(Axis.ZP, part.zRot);
-        }
+        getParentModel().root().translateAndRotate(pose);
+        part.translateAndRotate(pose);
     }
 
     private boolean isDebugRendering() {

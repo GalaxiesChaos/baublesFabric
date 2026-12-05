@@ -1,5 +1,6 @@
 plugins {
 	id("net.fabricmc.fabric-loom")
+	`java-library`
 	`maven-publish`
 }
 
@@ -14,18 +15,42 @@ repositories {
 loom {
 	splitEnvironmentSourceSets()
 
+	// Makes AbstractContainerScreen.leftPos/topPos accessible (used by BaublesButton).
+	accessWidenerPath = file("src/main/resources/baubles.classtweaker")
+}
+
+// Development-only example addon in src/example. It sees both the common and the client code of the mod.
+sourceSets {
+	create("example") {
+		val main = sourceSets.main.get()
+		val client = sourceSets.getByName("client")
+		compileClasspath += main.compileClasspath + main.output + client.compileClasspath + client.output
+		runtimeClasspath += main.runtimeClasspath + main.output + client.runtimeClasspath + client.output
+	}
+}
+
+loom {
 	mods {
-		register("blaubles") {
+		register("baubles") {
 			sourceSet(sourceSets.main.get())
 			sourceSet(sourceSets.getByName("client"))
 		}
+		register("baubles_example") {
+			sourceSet(sourceSets.getByName("example"))
+		}
+	}
+
+	// Load the example addon (test rings) when running the game from the IDE. It is never part of the built jar.
+	runs {
+		named("client") { source(sourceSets.getByName("example")) }
+		named("server") { source(sourceSets.getByName("example")) }
 	}
 }
 
 fabricApi {
 	configureDataGeneration {
 		client = true
-		modId = "blaubles"
+		modId = "baubles"
 	}
 }
 
@@ -38,12 +63,15 @@ dependencies {
 	implementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
 }
 
-tasks.processResources {
-	val version = version
-	inputs.property("version", version)
+// Fill in ${version} in fabric.mod.json, for the mod and the example addon.
+listOf("processResources", "processExampleResources").forEach { taskName ->
+	tasks.named<ProcessResources>(taskName) {
+		val version = version
+		inputs.property("version", version)
 
-	filesMatching("fabric.mod.json") {
-		expand("version" to version)
+		filesMatching("fabric.mod.json") {
+			expand("version" to version)
+		}
 	}
 }
 
@@ -56,9 +84,15 @@ java {
 	// if it is present.
 	// If you remove this line, sources will not be generated.
 	withSourcesJar()
+	withJavadocJar()
 
 	sourceCompatibility = JavaVersion.VERSION_25
 	targetCompatibility = JavaVersion.VERSION_25
+}
+
+// Javadoc must not fail the build on minor doc-comment problems.
+tasks.javadoc {
+	(options as StandardJavadocDocletOptions).addStringOption("Xdoclint:none", "-quiet")
 }
 
 tasks.jar {
@@ -73,8 +107,24 @@ tasks.jar {
 // configure the maven publication
 publishing {
 	publications {
-		register<MavenPublication>("mavenJava") {
+		create<MavenPublication>("maven") {
 			from(components["java"])
+			pom {
+				name.set("BaublesFabric")
+				description.set("An small library for adding trinkets etc to Minecraft(You should know this by now)")
+				url.set("https://github.com/GalaxiesChaos/baublesFabric")
+				licenses {
+					license {
+						name.set("CC BY-NC-SA 3.0")
+						url.set("https://creativecommons.org/licenses/by-nc-sa/3.0/")
+					}
+				}
+				scm {
+					url.set("https://github.com/GalaxiesChaos/baublesFabric")
+					connection.set("scm:git:https://github.com/GalaxiesChaos/baublesFabric.git")
+					developerConnection.set("scm:git:ssh://git@github.com/GalaxiesChaos/baublesFabric.git")
+				}
+			}
 		}
 	}
 

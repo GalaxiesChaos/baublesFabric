@@ -1,23 +1,23 @@
-package me.chaos.blaubles.api.client;
+package me.chaos.baubles.api.client;
 
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
-import me.chaos.blaubles.api.BaubleRenderContext;
-import me.chaos.blaubles.api.blaubles;
+import me.chaos.baubles.api.BaubleRenderContext;
+import me.chaos.baubles.api.Baubles;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 /**
- * Client-only part of the blaubles 2 API: registration of {@link IBaubleRenderer}s.
- * Replaces the NeoForge {@code blaublesEvent.RendererRegistration} event; simply call
+ * Client-only part of the baubles 2 API: registration of {@link IBaubleRenderer}s.
+ * Replaces the NeoForge {@code baublesEvent.RendererRegistration} event; simply call
  * {@link #registerRenderer(Identifier, IBaubleRenderer)} from your {@code ClientModInitializer}.
  */
-public final class blaublesClientAPI {
+public final class BaublesClientAPI {
 
-	private blaublesClientAPI() { }
+	private BaublesClientAPI() { }
 
 	private static final Map<Identifier, IBaubleRenderer<? extends BaubleRenderContext>> RENDERERS = new HashMap<>();
 
@@ -28,10 +28,10 @@ public final class blaublesClientAPI {
 	public record RenderEntry(Identifier itemId, BaubleRenderContext context) { }
 
 	/**
-	 * {@link RenderStateDataKey} to retrieve the prepared blaubles from the
+	 * {@link RenderStateDataKey} to retrieve the prepared baubles from the
 	 * {@link net.minecraft.client.renderer.entity.state.AvatarRenderState} during rendering.
 	 */
-	public static final RenderStateDataKey<List<RenderEntry>> CONTEXT_blaubles = RenderStateDataKey.create(() -> blaubles.id("blaubles_context").toString());
+	public static final RenderStateDataKey<List<RenderEntry>> CONTEXT_BAUBLES = RenderStateDataKey.create(() -> Baubles.id("baubles_context").toString());
 
 	/**
 	 * Registers a new {@link IBaubleRenderer} for the given item {@link Identifier}. Will not replace existing registrations.

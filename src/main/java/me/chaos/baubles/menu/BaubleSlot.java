@@ -1,25 +1,25 @@
-package me.chaos.blaubles.menu;
+package me.chaos.baubles.menu;
 
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
-import me.chaos.blaubles.blaublesHolderAttachment;
-import me.chaos.blaubles.api.BaubleType;
-import me.chaos.blaubles.api.blaubles;
-import me.chaos.blaubles.api.blaublesEvents;
-import me.chaos.blaubles.api.IBauble;
+import me.chaos.baubles.BaublesHolderAttachment;
+import me.chaos.baubles.api.BaubleType;
+import me.chaos.baubles.api.Baubles;
+import me.chaos.baubles.api.BaublesEvents;
+import me.chaos.baubles.api.IBauble;
 
-public class blaubleslot extends Slot {
+public class BaubleSlot extends Slot {
 
-	private final blaublesHolderAttachment holder;
+	private final BaublesHolderAttachment holder;
 	private final BaubleType type;
 
 	/** Stack that was already reported as unequipped by a swap, so the follow-up {@link #onTake} does not report it twice. */
 	private @Nullable ItemStack unequipReported;
 
-	public blaubleslot(blaublesHolderAttachment holder, int index, int xPosition, int yPosition) {
+	public BaubleSlot(BaublesHolderAttachment holder, int index, int xPosition, int yPosition) {
 		super(holder, index, xPosition, yPosition);
 		this.holder = holder;
 		this.type = BaubleType.bySlotId(index);
@@ -38,10 +38,10 @@ public class blaubleslot extends Slot {
 		Player player = holder.getPlayer();
 		if (player == null)
 			return true;
-		IBauble impl = blaubles.API.getBaubleImplementation(stack);
+		IBauble impl = Baubles.API.getBaubleImplementation(stack);
 		if (impl != null && !impl.canEquip(type, stack, player))
 			return false;
-		return player.level().isClientSide() || blaublesEvents.EQUIP.invoker().allowEquip(type, stack, player);
+		return player.level().isClientSide() || BaublesEvents.EQUIP.invoker().allowEquip(type, stack, player);
 	}
 
 	@Override
@@ -49,10 +49,10 @@ public class blaubleslot extends Slot {
 		ItemStack current = getItem();
 		if (current.isEmpty())
 			return false;
-		IBauble impl = blaubles.API.getBaubleImplementation(current);
+		IBauble impl = Baubles.API.getBaubleImplementation(current);
 		if (impl != null && !impl.canUnequip(type, current, player))
 			return false;
-		return player.level().isClientSide() || blaublesEvents.UNEQUIP.invoker().allowUnequip(type, current, player);
+		return player.level().isClientSide() || BaublesEvents.UNEQUIP.invoker().allowUnequip(type, current, player);
 	}
 
 	@Override
@@ -80,14 +80,14 @@ public class blaubleslot extends Slot {
 			notifyUnequipped(player, oldStack);
 			unequipReported = oldStack;
 		}
-		IBauble impl = blaubles.API.getBaubleImplementation(newStack);
+		IBauble impl = Baubles.API.getBaubleImplementation(newStack);
 		if (impl != null)
 			impl.onEquipped(type, newStack, player);
 	}
 
 	/** Called by the menu when a bauble was moved out of this slot by shift-clicking. */
 	public void notifyUnequipped(Player player, ItemStack stack) {
-		IBauble impl = blaubles.API.getBaubleImplementation(stack);
+		IBauble impl = Baubles.API.getBaubleImplementation(stack);
 		if (impl != null)
 			impl.onUnequipped(type, stack, player);
 	}

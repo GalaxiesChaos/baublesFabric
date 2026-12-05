@@ -1,4 +1,4 @@
-package me.chaos.blaubles.client.gui;
+package me.chaos.baubles.client.gui;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenPosition;
@@ -10,8 +10,8 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
-import me.chaos.blaubles.api.blaubles;
-import me.chaos.blaubles.menu.ExpandedInventoryMenu;
+import me.chaos.baubles.api.Baubles;
+import me.chaos.baubles.menu.ExpandedInventoryMenu;
 
 public class ExpandedInventoryScreen extends AbstractRecipeBookScreen<ExpandedInventoryMenu> {
 
@@ -53,7 +53,7 @@ public class ExpandedInventoryScreen extends AbstractRecipeBookScreen<ExpandedIn
 		super.extractBackground(graphics, mouseX, mouseY, a);
 		int x = this.leftPos;
 		int y = this.topPos;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, blaubles.Textures.UI_EXPANDED_INV, x, y, 0, 0, this.imageWidth, this.imageHeight, 176, 166);
+		graphics.blit(RenderPipelines.GUI_TEXTURED, Baubles.Textures.UI_EXPANDED_INV, x, y, 0, 0, this.imageWidth, this.imageHeight, 176, 166);
 
 		InventoryScreen.extractEntityInInventoryFollowsMouse(graphics, x + 26, y + 8, x + 75, y + 78, 30, 0.0625F, mouseX, mouseY, this.minecraft.player);
 	}
