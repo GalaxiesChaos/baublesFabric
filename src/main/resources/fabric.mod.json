@@ -2,10 +2,10 @@
 	"schemaVersion": 1,
 	"id": "baubles",
 	"version": "${version}",
-	"name": "Baubles 2",
+	"name": "BaublesFabric",
 	"description": "Adding a new touch of bling to Minecraft. (Fabric port)",
 	"authors": [
-		"Chaos (Fabric port)"
+		"Chaos"
 	],
 	"contact": {
 		"sources": "https://github.com/GalaxiesChaos/baublesFabric",
