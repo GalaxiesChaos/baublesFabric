@@ -15,8 +15,8 @@ repositories {
 loom {
 	splitEnvironmentSourceSets()
 
-	// Makes AbstractContainerScreen.leftPos/topPos accessible (used by BlaublesButton).
-	accessWidenerPath = file("src/main/resources/blaubles.classtweaker")
+	// Makes AbstractContainerScreen.leftPos/topPos accessible (used by BaublesButton).
+	accessWidenerPath = file("src/main/resources/baubles.classtweaker")
 }
 
 // Development-only example addon in src/example. It sees both the common and the client code of the mod.
@@ -31,11 +31,11 @@ sourceSets {
 
 loom {
 	mods {
-		register("blaubles") {
+		register("baubles") {
 			sourceSet(sourceSets.main.get())
 			sourceSet(sourceSets.getByName("client"))
 		}
-		register("blaubles_example") {
+		register("baubles_example") {
 			sourceSet(sourceSets.getByName("example"))
 		}
 	}
@@ -50,7 +50,7 @@ loom {
 fabricApi {
 	configureDataGeneration {
 		client = true
-		modId = "blaubles"
+		modId = "baubles"
 	}
 }
 
@@ -110,7 +110,7 @@ publishing {
 		create<MavenPublication>("maven") {
 			from(components["java"])
 			pom {
-				name.set("BlaublesFabric")
+				name.set("BaublesFabric")
 				description.set("An small library for adding trinkets etc to Minecraft(You should know this by now)")
 				url.set("https://github.com/GalaxiesChaos/blaublesFabric")
 				licenses {
