@@ -1,10 +1,7 @@
-# Baubles 2 for Fabric
+# Baubles for Fabric
 
-A Fabric port of **Baubles 2**: seven extra equipment slots for rings, amulets, belts and more.
+A Fabric port of **Baubles**: seven extra equipment slots for rings, amulets, belts and more.
 Baubles itself adds no items. It is a library that other mods and datapacks use to make their items wearable.
-
-- Minecraft **26.3**, Fabric Loader **0.20.1+**, Fabric API, Java **25**
-- Original NeoForge mod by **Tom Tanticle**, Fabric port by **Chaos**
 
 ---
 
@@ -195,6 +192,4 @@ The mod jar ends up in `build/libs/`. To start a test game with the example ring
 ---
 
 ## License
-
-Baubles 2 is a port of the original NeoForge mod by Tom Tanticle and is distributed under
 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
