@@ -76,11 +76,11 @@ repositories {
 }
 
 dependencies {
-    implementation("maven.modrinth:689v3cv5:1.0.0")
+    implementation("maven.modrinth:689v3cv5:1.0")
 }
 ```
 
-`689v3cv5` is the [Baubles project on Modrinth](https://modrinth.com/project/689v3cv5). Replace `1.0.0` with the
+`689v3cv5` is the [Baubles project on Modrinth](https://modrinth.com/project/689v3cv5). Replace `1.0` with the
 version number of the Baubles release you want, as listed on its Modrinth *Versions* page.
 
 Then declare the dependency in your `fabric.mod.json`:
