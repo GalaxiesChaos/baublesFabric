@@ -1,7 +1,6 @@
 package me.chaos.blaubles.client.rendering;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -101,14 +100,13 @@ public class BlaublesRenderLayer extends RenderLayer<AvatarRenderState, PlayerMo
         pose.popPose();
     }
 
+    /**
+     * Moves the pose onto the given body part exactly like vanilla layers (held items, worn skulls) do: first the
+     * model root, then the part itself, using the part's own transform so rotations happen in the same order.
+     */
     private void translateAndRotate(PoseStack pose, ModelPart part) {
-        pose.translate(part.x / 16.0F, part.y / 16.0F, part.z / 16.0F);
-        if (part.xRot != 0.0F || part.yRot != 0.0F || part.zRot != 0.0F) {
-            // Equivalent to the former Quaternionf().rotationZYX(zRot, yRot, xRot)
-            pose.rotate(Axis.XP, part.xRot);
-            pose.rotate(Axis.YP, part.yRot);
-            pose.rotate(Axis.ZP, part.zRot);
-        }
+        getParentModel().root().translateAndRotate(pose);
+        part.translateAndRotate(pose);
     }
 
     private boolean isDebugRendering() {
