@@ -65,7 +65,12 @@ public class BlaublesButton extends AbstractButton {
 					.findFirst()
 					.ifPresent(screen::setSelectedTab);
 		} else {
-			minecraft.gui.setScreen(new InventoryScreen(player));
+			InventoryScreen screen = new InventoryScreen(player);
+			// InventoryScreen only stores the mouse position after drawing the player, so its first frame would make the
+			// player model look at the top left corner. Hand it the current position so the model keeps facing the cursor.
+			screen.xMouse = (float) minecraft.mouseHandler.getScaledXPos(minecraft.getWindow());
+			screen.yMouse = (float) minecraft.mouseHandler.getScaledYPos(minecraft.getWindow());
+			minecraft.gui.setScreen(screen);
 		}
 	}
 
