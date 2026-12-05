@@ -64,15 +64,26 @@ A single item stack can also be made a bauble with the `baubles:bauble` data com
 
 ### Adding the dependency
 
-Baubles is not published to a Maven repository yet. Once it is, add it to your `build.gradle.kts`:
+Baubles is available from the Modrinth Maven repository.
+Add it to your `build.gradle.kts`:
 
 ```kotlin
+repositories {
+    maven("https://api.modrinth.com/maven") {
+        name = "Modrinth"
+        content { includeGroup("maven.modrinth") }
+    }
+}
+
 dependencies {
-    implementation("me.chaos.baubles:baubles:1.0.0")
+    implementation("maven.modrinth:689v3cv5:1.0")
 }
 ```
 
-and to your `fabric.mod.json`:
+`689v3cv5` is the [Baubles project on Modrinth](https://modrinth.com/project/689v3cv5). Replace `1.0` with the
+version number of the Baubles release you want, as listed on its Modrinth *Versions* page.
+
+Then declare the dependency in your `fabric.mod.json`:
 
 ```json
 "depends": {
@@ -80,7 +91,8 @@ and to your `fabric.mod.json`:
 }
 ```
 
-Until then, build the jar yourself (see *Building* below) and depend on it as a local file.
+Players of your mod need to install Baubles too, so link to the Modrinth page and mark it as a required dependency
+when you upload your own mod there.
 
 ### Making an item a bauble
 
